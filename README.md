@@ -45,7 +45,7 @@
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/BodePhase/BodePhase.github.io.git](https://github.com/BodePhase/BodePhase.github.io.git)
+   git clone https://github.com/BodePhase/BodePhase.github.io.git
    cd BodePhase.github.io
    ```
 

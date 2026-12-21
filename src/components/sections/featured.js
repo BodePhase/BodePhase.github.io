@@ -202,10 +202,12 @@ const StyledProject = styled(motion.li)`
       backdrop-filter: blur(8px);
       transition: var(--transition);
 
-      &:hover {
-        background-color: var(--green-tint);
-        border-color: rgba(46, 204, 113, 0.5);
-        transform: translateY(-1px);
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          background-color: var(--green-tint);
+          border-color: rgba(46, 204, 113, 0.5);
+          transform: translateY(-1px);
+        }
       }
     }
 
@@ -229,14 +231,27 @@ const StyledProject = styled(motion.li)`
 
     a {
       ${({ theme }) => theme.mixins.flexCenter};
+      min-width: 44px;
+      min-height: 44px;
       padding: 10px;
       border-radius: 8px;
 
-      &:hover,
+      &:active {
+        transform: scale(0.95);
+        color: var(--green);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          color: var(--green);
+          background-color: rgba(46, 204, 113, 0.08);
+          transform: translateY(-2px);
+        }
+      }
+
       &:focus-visible {
         color: var(--green);
         background-color: rgba(46, 204, 113, 0.08);
-        transform: translateY(-2px);
       }
 
       &.external {
@@ -336,11 +351,17 @@ const StyledProject = styled(motion.li)`
 
       @media (max-width: 768px) {
         border-radius: 0;
-        object-fit: cover;
         width: 100%;
+        aspect-ratio: 16 / 10;
         max-height: 240px;
+        overflow: hidden;
         filter: none;
         mix-blend-mode: normal;
+
+        img {
+          object-fit: cover !important;
+          height: 100%;
+        }
       }
     }
   }

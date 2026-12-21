@@ -9,7 +9,7 @@ const StyledFooter = styled.footer`
   flex-direction: column;
   height: auto;
   min-height: 80px;
-  padding: 20px 15px 30px;
+  padding: 20px 15px calc(30px + env(safe-area-inset-bottom));
   text-align: center;
   border-top: 1px solid rgba(255, 255, 255, 0.04);
 `;
@@ -32,6 +32,11 @@ const StyledSocialLinks = styled.div`
     list-style: none;
 
     a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
       padding: 10px;
       svg {
         width: 20px;
@@ -56,7 +61,12 @@ const StyledCredit = styled.div`
     border-radius: 10px;
     transition: var(--transition);
 
-    &:hover,
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--green);
+        background-color: rgba(46, 204, 113, 0.05);
+      }
+    }
     &:focus-visible {
       color: var(--green);
       background-color: rgba(46, 204, 113, 0.05);

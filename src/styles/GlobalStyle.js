@@ -5,11 +5,16 @@ import PrismStyles from './PrismStyles';
 const GlobalStyle = createGlobalStyle`
   ${variables};
 
+  html.scroll-locked {
+    overflow: hidden;
+    touch-action: none;
+  }
+
   html {
     box-sizing: border-box;
     width: 100%;
     max-width: 100vw;
-    overflow-x: hidden;
+    overflow-x: clip;
     scroll-behavior: smooth;
   }
 
@@ -61,7 +66,7 @@ const GlobalStyle = createGlobalStyle`
     width: 100%;
     max-width: 100vw;
     min-height: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
     position: relative;
     -moz-osx-font-smoothing: grayscale;
     -webkit-font-smoothing: antialiased;
@@ -97,7 +102,7 @@ const GlobalStyle = createGlobalStyle`
     grid-template-rows: 1fr auto;
     grid-template-columns: 100%;
     width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   main {
@@ -114,7 +119,10 @@ const GlobalStyle = createGlobalStyle`
       padding: 150px 40px;
     }
     @media (max-width: 480px) {
-      padding: 120px 20px;
+      padding: 110px 20px;
+    }
+    @media (max-width: 380px) {
+      padding: 100px 16px;
     }
 
     &.fillHeight {
@@ -129,10 +137,14 @@ const GlobalStyle = createGlobalStyle`
       @media (max-width: 480px) {
         padding: 0 20px;
       }
+      @media (max-width: 380px) {
+        padding: 0 16px;
+      }
     }
   }
 
   section {
+    scroll-margin-top: calc(var(--nav-scroll-height) + env(safe-area-inset-top) + 12px);
     margin: 0 auto;
     padding: 100px 0;
     max-width: 1000px;
@@ -182,43 +194,49 @@ const GlobalStyle = createGlobalStyle`
     display: flex;
     align-items: center;
     position: relative;
-    margin: 10px 0 40px;
+    margin: 10px 0 36px;
     width: 100%;
-    font-family: 'Space Grotesk', var(--font-sans);
-    font-size: clamp(22px, 5vw, var(--fz-heading));
+    font-family: "Space Grotesk", var(--font-sans);
+    font-size: clamp(19px, 5.2vw, var(--fz-heading));
     font-weight: 700;
-    line-height: 1;
+    line-height: 1.15;
     letter-spacing: -0.02em;
     white-space: nowrap;
 
+    @media (max-width: 360px) {
+      white-space: normal;
+    }
+
     &:before {
       counter-increment: section;
-      content: '0' counter(section);
+      content: "0" counter(section);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-right: 14px;
-      padding: 5px 10px;
+      flex-shrink: 0;
+      margin-right: 12px;
+      padding: 5px 9px;
       border-radius: 7px;
       background-color: rgba(46, 204, 113, 0.1);
       border: 1px solid rgba(46, 204, 113, 0.38);
       box-shadow: 0 0 14px rgba(46, 204, 113, 0.12);
       color: var(--green);
       font-family: var(--font-mono);
-      font-size: clamp(13px, 2.5vw, 15px);
+      font-size: clamp(12px, 3vw, 15px);
       font-weight: 600;
       line-height: 1;
     }
 
     &:after {
-      content: '';
+      content: "";
       display: block;
       position: relative;
-      top: 2px;
+      top: 1px;
       flex: 1;
+      min-width: 18px;
       max-width: 320px;
       height: 2px;
-      margin-left: 20px;
+      margin-left: 16px;
       border-radius: 999px;
       background: linear-gradient(
         90deg,
@@ -230,7 +248,10 @@ const GlobalStyle = createGlobalStyle`
 
       @media (max-width: 768px) {
         max-width: 100%;
-        margin-left: 14px;
+        margin-left: 12px;
+      }
+      @media (max-width: 360px) {
+        display: none;
       }
     }
   }
@@ -275,6 +296,11 @@ const GlobalStyle = createGlobalStyle`
     &.inline-link {
       ${({ theme }) => theme.mixins.inlineLink};
     }
+  }
+
+  a, button, input, textarea {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 
   button {

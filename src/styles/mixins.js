@@ -12,13 +12,26 @@ const button = css`
   padding: 1.25rem 1.75rem;
   transition: var(--transition);
 
-  &:hover,
+  &:active {
+    background-color: var(--green-tint);
+    transform: scale(0.98);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      outline: none;
+      background-color: var(--green-tint);
+      box-shadow: 0 8px 20px -6px var(--green-glow), 3px 3px 0 0 var(--green);
+      transform: translate(-3px, -3px);
+    }
+  }
+
   &:focus-visible {
     outline: none;
     background-color: var(--green-tint);
     box-shadow: 0 8px 20px -6px var(--green-glow), 3px 3px 0 0 var(--green);
-    transform: translate(-3px, -3px);
   }
+
   &:after {
     display: none !important;
   }
@@ -45,7 +58,13 @@ const mixins = {
     position: relative;
     transition: var(--transition);
 
-    &:hover,
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--green);
+        outline: 0;
+      }
+    }
+
     &:focus-visible {
       color: var(--green);
       outline: 0;
@@ -59,19 +78,30 @@ const mixins = {
     position: relative;
     transition: var(--transition);
     color: var(--green);
-    &:hover,
-    &:focus,
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--green);
+        outline: 0;
+        &:after {
+          width: 100%;
+        }
+        & > * {
+          color: var(--green) !important;
+          transition: var(--transition);
+        }
+      }
+    }
+
+    &:focus-visible,
     &:active {
       color: var(--green);
       outline: 0;
       &:after {
         width: 100%;
       }
-      & > * {
-        color: var(--green) !important;
-        transition: var(--transition);
-      }
     }
+
     &:after {
       content: '';
       display: block;
@@ -99,13 +129,25 @@ const mixins = {
     text-decoration: none;
     transition: var(--transition);
 
-    &:hover,
+    &:active {
+      background-color: var(--green-tint);
+      transform: scale(0.98);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        outline: none;
+        background-color: var(--green-tint);
+        box-shadow: 0 6px 16px -4px var(--green-glow), 2px 2px 0 0 var(--green);
+        transform: translate(-2px, -2px);
+      }
+    }
+
     &:focus-visible {
       outline: none;
       background-color: var(--green-tint);
-      box-shadow: 0 6px 16px -4px var(--green-glow), 2px 2px 0 0 var(--green);
-      transform: translate(-2px, -2px);
     }
+
     &:after {
       display: none !important;
     }
@@ -123,13 +165,25 @@ const mixins = {
     text-decoration: none;
     transition: var(--transition);
 
-    &:hover,
+    &:active {
+      background-color: var(--green-tint);
+      transform: scale(0.98);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        outline: none;
+        background-color: var(--green-tint);
+        box-shadow: 0 8px 22px -6px var(--green-glow), 3px 3px 0 0 var(--green);
+        transform: translate(-3px, -3px);
+      }
+    }
+
     &:focus-visible {
       outline: none;
       background-color: var(--green-tint);
-      box-shadow: 0 8px 22px -6px var(--green-glow), 3px 3px 0 0 var(--green);
-      transform: translate(-3px, -3px);
     }
+
     &:after {
       display: none !important;
     }
@@ -139,9 +193,10 @@ const mixins = {
     box-shadow: 0 10px 30px -15px var(--navy-shadow);
     transition: var(--transition);
 
-    &:hover,
-    &:focus-visible {
-      box-shadow: 0 20px 30px -15px var(--navy-shadow);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        box-shadow: 0 20px 30px -15px var(--navy-shadow);
+      }
     }
   `,
 

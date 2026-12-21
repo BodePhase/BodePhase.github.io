@@ -44,6 +44,8 @@ const StyledTabList = styled.div`
   @media (max-width: 600px) {
     flex-direction: row;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
     width: 100%;
     max-width: 100%;
     padding: 6px;
@@ -77,11 +79,17 @@ const StyledTabButton = styled.button`
     ${({ theme }) => theme.mixins.flexCenter};
     width: auto;
     flex: 1 0 auto;
-    padding: 0 16px;
+    min-height: 44px;
+    scroll-snap-align: start;
+    padding: 0 14px;
     text-align: center;
   }
 
-  &:hover,
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--green);
+    }
+  }
   &:focus-visible {
     color: var(--green);
   }
@@ -130,7 +138,7 @@ const StyledTabPanel = styled(motion.div)`
 
   h3 {
     margin-bottom: 8px;
-    font-size: var(--fz-xxl);
+    font-size: clamp(18px, 5vw, var(--fz-xxl));
     font-weight: 600;
     line-height: 1.3;
 
@@ -214,11 +222,13 @@ const Jobs = () => {
 
   const onKeyDown = e => {
     switch (e.key) {
+      case KEY_CODES.ARROW_LEFT:
       case KEY_CODES.ARROW_UP: {
         e.preventDefault();
         setTabFocus((tabFocus ?? activeTabId) - 1);
         break;
       }
+      case KEY_CODES.ARROW_RIGHT:
       case KEY_CODES.ARROW_DOWN: {
         e.preventDefault();
         setTabFocus((tabFocus ?? activeTabId) + 1);

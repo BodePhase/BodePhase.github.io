@@ -54,7 +54,7 @@ const StyledText = styled.div`
     list-style: none;
 
     @media (max-width: 480px) {
-      grid-template-columns: repeat(2, minmax(110px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
 
@@ -79,10 +79,12 @@ const StyledText = styled.div`
         line-height: 1;
       }
 
-      &:hover {
-        background-color: var(--green-tint);
-        border-color: rgba(46, 204, 113, 0.45);
-        transform: translateY(-2px);
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          background-color: var(--green-tint);
+          border-color: rgba(46, 204, 113, 0.45);
+          transform: translateY(-2px);
+        }
       }
     }
   }
@@ -109,24 +111,25 @@ const StyledPic = styled.div`
     border-radius: 12px;
     background-color: var(--green);
 
-    &:hover,
-    &:focus {
-      outline: 0;
-      transform: translate(-3px, -3px);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        outline: 0;
+        transform: translate(-3px, -3px);
 
-      &:after {
-        transform: translate(6px, 6px);
-      }
+        &:after {
+          transform: translate(6px, 6px);
+        }
 
-      .img {
-        filter: grayscale(100%) contrast(1);
-        mix-blend-mode: multiply;
-        transition: none;
-      }
+        .img {
+          filter: grayscale(100%) contrast(1);
+          mix-blend-mode: multiply;
+          transition: none;
+        }
 
-      &:before {
-        background-color: var(--navy);
-        mix-blend-mode: screen;
+        &:before {
+          background-color: var(--navy);
+          mix-blend-mode: screen;
+        }
       }
     }
 

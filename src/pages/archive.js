@@ -11,7 +11,9 @@ const StyledTableContainer = styled(motion.div)`
   margin: 100px -20px;
 
   @media (max-width: 768px) {
-    margin: 50px -10px;
+    margin: 40px 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   table {
@@ -84,7 +86,8 @@ const StyledTableContainer = styled(motion.div)`
         padding-top: 15px;
         padding-right: 20px;
         color: var(--lightest-slate);
-        font-size: var(--fz-xl);
+        font-size: clamp(16px, 4.4vw, var(--fz-xl));
+        @media (max-width: 480px) { padding-right: 10px; }
         font-weight: 600;
         line-height: 1.25;
       }
@@ -108,6 +111,7 @@ const StyledTableContainer = styled(motion.div)`
 
       &.links {
         min-width: 100px;
+        @media (max-width: 480px) { min-width: auto; }
 
         div {
           display: flex;
@@ -115,6 +119,8 @@ const StyledTableContainer = styled(motion.div)`
 
           a {
             ${({ theme }) => theme.mixins.flexCenter};
+            min-width: 44px;
+            min-height: 44px;
             flex-shrink: 0;
           }
 
@@ -196,12 +202,12 @@ const ArchivePage = ({ location, data }) => {
                       <td className="links">
                         <div>
                           {external && (
-                            <a href={external} aria-label="External Link">
+                            <a href={external} aria-label={`${title} external link`}>
                               <Icon name="External" />
                             </a>
                           )}
                           {github && (
-                            <a href={github} aria-label="GitHub Link">
+                            <a href={github} aria-label={`${title} GitHub repository`}>
                               <Icon name="GitHub" />
                             </a>
                           )}

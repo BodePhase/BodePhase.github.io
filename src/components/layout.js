@@ -58,6 +58,10 @@ const StyledCyberBackground = styled.div`
       transparent 75%
     );
     transition: opacity 0.3s ease;
+
+    @media (hover: none), (pointer: coarse) {
+      display: none;
+    }
   }
 
   .ambient-orb {
@@ -70,11 +74,18 @@ const StyledCyberBackground = styled.div`
     @media (prefers-reduced-motion: reduce) {
       animation: none;
     }
+
+    @media (max-width: 768px) {
+      filter: blur(65px);
+      opacity: 0.24;
+      animation: none;
+    }
   }
 
   .orb-primary {
     width: 420px;
     height: 420px;
+    @media (max-width: 768px) { width: 260px; height: 260px; }
     top: 12%;
     right: 8%;
     background: radial-gradient(circle, rgba(46, 204, 113, 0.16) 0%, transparent 70%);
@@ -83,6 +94,7 @@ const StyledCyberBackground = styled.div`
   .orb-secondary {
     width: 380px;
     height: 380px;
+    @media (max-width: 768px) { width: 240px; height: 240px; }
     bottom: 10%;
     left: 6%;
     background: radial-gradient(circle, rgba(26, 188, 156, 0.12) 0%, transparent 70%);
