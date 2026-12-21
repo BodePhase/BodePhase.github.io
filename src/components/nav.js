@@ -27,7 +27,8 @@ const StyledHeader = styled.header`
     padding: 0 40px;
   }
   @media (max-width: 768px) {
-    padding: 0 20px;
+    height: calc(var(--nav-scroll-height) + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 16px 0;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -232,7 +233,7 @@ const StyledLinks = styled.div`
 `;
 
 const Nav = ({ isHome }) => {
-  const scrollDirection = useScrollDirection('down');
+  const scrollDirection = useScrollDirection({ initialDirection: 'down', thresholdPixels: 14 });
   const [scrolledToTop, setScrolledToTop] = useState(true);
   const [activeSection, setActiveSection] = useState('');
   const prefersReducedMotion = usePrefersReducedMotion();

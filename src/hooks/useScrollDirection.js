@@ -3,24 +3,40 @@ import { useState, useEffect } from 'react';
 const SCROLL_UP = 'up';
 const SCROLL_DOWN = 'down';
 
-const useScrollDirection = ({ initialDirection, thresholdPixels, off } = {}) => {
+const useScrollDirection = ({
+  initialDirection = SCROLL_DOWN,
+  thresholdPixels = 12,
+  off = false,
+} = {}) => {
   const [scrollDir, setScrollDir] = useState(initialDirection);
 
   useEffect(() => {
-    const threshold = thresholdPixels || 0;
-    let lastScrollY = window.pageYOffset;
+    if (off || typeof window === 'undefined') {
+      setScrollDir(initialDirection);
+      return;
+    }
+
+    let lastScrollY = Math.max(window.scrollY, 0);
     let ticking = false;
 
     const updateScrollDir = () => {
-      const scrollY = window.pageYOffset;
+      const scrollY = window.scrollY;
 
-      if (Math.abs(scrollY - lastScrollY) < threshold) {
+      // Protezione elastic bounce superiore su iOS Safari
+      if (scrollY <= 0) {
+        setScrollDir(SCROLL_UP);
+        lastScrollY = 0;
+        ticking = false;
+        return;
+      }
+
+      if (Math.abs(scrollY - lastScrollY) < thresholdPixels) {
         ticking = false;
         return;
       }
 
       setScrollDir(scrollY > lastScrollY ? SCROLL_DOWN : SCROLL_UP);
-      lastScrollY = scrollY > 0 ? scrollY : 0;
+      lastScrollY = scrollY;
       ticking = false;
     };
 
@@ -31,8 +47,7 @@ const useScrollDirection = ({ initialDirection, thresholdPixels, off } = {}) => 
       }
     };
 
-    !off ? window.addEventListener('scroll', onScroll) : setScrollDir(initialDirection);
-
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, [initialDirection, thresholdPixels, off]);
 

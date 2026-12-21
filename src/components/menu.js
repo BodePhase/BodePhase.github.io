@@ -31,25 +31,28 @@ const StyledHamburgerButton = styled.button`
     color: inherit;
     transition: var(--transition);
 
-    &:hover,
+    &:active {
+      transform: scale(0.95);
+    }
+
     &:focus-visible {
-      border-color: rgba(46, 204, 113, 0.35);
-      background-color: rgba(46, 204, 113, 0.08);
+      border-color: rgba(46, 204, 113, 0.45);
+      background-color: rgba(46, 204, 113, 0.1);
     }
   }
 
   .ham-box {
     display: inline-block;
     position: relative;
-    width: 26px;
-    height: 20px;
+    width: 24px;
+    height: 18px;
   }
 
   .ham-box-inner {
     position: absolute;
     top: 50%;
     right: 0;
-    width: 26px;
+    width: 24px;
     height: 2px;
     border-radius: 4px;
     background-color: var(--green);
@@ -93,21 +96,27 @@ const StyledHamburgerButton = styled.button`
 const StyledBackdrop = styled(motion.div)`
   position: fixed;
   inset: 0;
-  background-color: rgba(10, 12, 10, 0.65);
+  background-color: rgba(10, 12, 10, 0.68);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   z-index: 14;
 `;
 
 const StyledSidebar = styled(motion.aside)`
-  ${({ theme }) => theme.mixins.flexCenter};
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   position: fixed;
   top: 0;
   bottom: 0;
   right: 0;
-  padding: 90px 28px 40px;
-  width: min(78vw, 340px);
+  padding: calc(80px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
+  width: min(82vw, 330px);
   height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   outline: 0;
   background: linear-gradient(165deg, rgba(36, 38, 36, 0.98) 0%, rgba(22, 24, 22, 0.98) 100%);
   border-left: 1px solid rgba(46, 204, 113, 0.22);
@@ -117,11 +126,11 @@ const StyledSidebar = styled(motion.aside)`
   nav {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
+    gap: 24px;
     width: 100%;
-    max-height: 460px;
-    height: 100%;
+    margin: auto 0;
     color: var(--lightest-slate);
     font-family: var(--font-mono);
   }
@@ -133,7 +142,7 @@ const StyledSidebar = styled(motion.aside)`
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 
     li {
       position: relative;
@@ -146,12 +155,13 @@ const StyledSidebar = styled(motion.aside)`
         justify-content: flex-start;
         gap: 14px;
         width: 100%;
-        padding: 14px 20px;
+        min-height: 50px;
+        padding: 12px 16px;
         border-radius: 10px;
-        background-color: rgba(255, 255, 255, 0.02);
-        border: 1px solid rgba(255, 255, 255, 0.05);
+        background-color: rgba(255, 255, 255, 0.025);
+        border: 1px solid rgba(255, 255, 255, 0.06);
         font-family: 'Space Grotesk', var(--font-sans);
-        font-size: 18px;
+        font-size: 17px;
         font-weight: 500;
         color: var(--lightest-slate);
         transition: var(--transition);
@@ -167,12 +177,17 @@ const StyledSidebar = styled(motion.aside)`
           background-color: var(--green-tint);
         }
 
-        &:hover,
+        &:active {
+          background-color: var(--green-tint);
+          border-color: rgba(46, 204, 113, 0.45);
+          color: var(--green);
+          transform: scale(0.98);
+        }
+
         &:focus-visible {
           background-color: var(--green-tint);
-          border-color: rgba(46, 204, 113, 0.4);
+          border-color: rgba(46, 204, 113, 0.45);
           color: var(--green);
-          transform: translateX(4px);
         }
       }
     }
@@ -180,12 +195,15 @@ const StyledSidebar = styled(motion.aside)`
 
   .resume-link {
     ${({ theme }) => theme.mixins.bigButton};
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
+    min-height: 50px;
     text-align: center;
-    padding: 16px 24px;
-    margin-top: 24px;
+    padding: 14px 20px;
     border-radius: 10px;
-    background-color: rgba(46, 204, 113, 0.06);
+    background-color: rgba(46, 204, 113, 0.08);
   }
 `;
 
@@ -198,19 +216,19 @@ const sidebarVariants = {
       type: 'spring',
       stiffness: 320,
       damping: 32,
-      staggerChildren: 0.07,
-      delayChildren: 0.1,
+      staggerChildren: 0.06,
+      delayChildren: 0.08,
     },
   },
   exit: {
     x: '100%',
     opacity: 0,
-    transition: { duration: 0.22, ease: 'easeInOut' },
+    transition: { duration: 0.2, ease: 'easeInOut' },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, x: 24 },
+  hidden: { opacity: 0, x: 20 },
   visible: {
     opacity: 1,
     x: 0,
@@ -226,17 +244,15 @@ const Menu = ({ isHome = true }) => {
 
   useEffect(() => {
     document.body.classList.toggle('blur', menuOpen);
-    return () => document.body.classList.remove('blur');
-  }, [menuOpen]);
-
-  useEffect(() => {
-    document.body.classList.toggle('blur', menuOpen);
-    return () => document.body.classList.remove('blur');
+    document.documentElement.classList.toggle('scroll-locked', menuOpen);
+    return () => {
+      document.body.classList.remove('blur');
+      document.documentElement.classList.remove('scroll-locked');
+    };
   }, [menuOpen]);
 
   const handleMobileNavClick = (e, url) => {
     setMenuOpen(false);
-    window.scrollTo({ left: 0 });
     if (isHome && url.startsWith('/#')) {
       e.preventDefault();
       const id = url.replace('/#', '');
@@ -246,7 +262,7 @@ const Menu = ({ isHome = true }) => {
           window.history.pushState(null, '', url);
           el.scrollIntoView({ behavior: 'smooth' });
         }
-      }, 180);
+      }, 200);
     }
   };
 
@@ -254,6 +270,7 @@ const Menu = ({ isHome = true }) => {
     const onKeyDown = e => {
       if (e.key === KEY_CODES.ESCAPE || e.key === KEY_CODES.ESCAPE_IE11) {
         setMenuOpen(false);
+        buttonRef.current?.focus();
       }
     };
 
@@ -261,7 +278,6 @@ const Menu = ({ isHome = true }) => {
       if (e.currentTarget.innerWidth > 768) {
         setMenuOpen(false);
       }
-      window.scrollTo({ left: 0 });
     };
 
     document.addEventListener('keydown', onKeyDown);
@@ -275,12 +291,11 @@ const Menu = ({ isHome = true }) => {
 
   return (
     <StyledMenu>
-
       <StyledHamburgerButton
         onClick={toggleMenu}
         menuOpen={menuOpen}
         ref={buttonRef}
-        aria-label="Menu"
+        aria-label={menuOpen ? 'Close Menu' : 'Open Menu'}
         aria-expanded={menuOpen}>
         <div className="ham-box">
           <div className="ham-box-inner" />
@@ -303,7 +318,9 @@ const Menu = ({ isHome = true }) => {
               initial="hidden"
               animate="visible"
               exit="exit"
-              aria-hidden={!menuOpen}>
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile Navigation">
               <nav>
                 {navLinks && (
                   <ol>
@@ -324,7 +341,7 @@ const Menu = ({ isHome = true }) => {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setMenuOpen(false)}>
-                    Resume
+                    Resume ↗
                   </a>
                 </motion.div>
               </nav>
