@@ -527,7 +527,6 @@ const ASCII_HEX = `   /\\
 const Hero = () => {
   const prefersReducedMotion = usePrefersReducedMotion();
   const terminalBodyRef = useRef(null);
-  const inputRef = useRef(null);
 
   const [typedTagline, setTypedTagline] = useState(prefersReducedMotion ? TAGLINE_STRING : '');
   const [inputVal, setInputVal] = useState('');
@@ -812,7 +811,7 @@ const Hero = () => {
           </div>
         )}
 
-        <div className="input-line" onClick={() => inputRef.current?.focus()}>
+        <label htmlFor="terminal-cmd-input" className="input-line">
           <span className="user-host">
             <span className="host-full">guest@max:~$</span>
             <span className="host-short" aria-hidden="true">
@@ -820,7 +819,6 @@ const Hero = () => {
             </span>
           </span>
           <input
-            ref={inputRef}
             id="terminal-cmd-input"
             type="text"
             value={inputVal}
@@ -835,7 +833,7 @@ const Hero = () => {
             enterKeyHint="send"
             inputMode="text"
           />
-        </div>
+        </label>
       </div>
 
       <div className="terminal-quickbar-wrap">
