@@ -14,9 +14,14 @@ const StyledHeroSection = styled.section`
   flex-direction: column;
   align-items: flex-start;
   min-height: 100vh;
+  min-height: 100svh;
   padding: var(--nav-height) 0 40px;
   position: relative;
   width: 100%;
+
+  @media (max-width: 768px) {
+    padding: calc(var(--nav-scroll-height) + env(safe-area-inset-top) + 18px) 0 36px;
+  }
 
   .hero-content {
     position: relative;
@@ -30,39 +35,38 @@ const StyledHeroSection = styled.section`
 
   .hero-title-box {
     padding: 8px 0 6px 0;
-    width: fit-content;
+    width: 100%;
     max-width: 100%;
   }
 
   h1 {
-    margin: 0 0 14px 4px;
+    margin: 0 0 12px 2px;
     color: var(--green);
     font-family: var(--font-mono);
-    font-size: clamp(13px, 2.8vw, 17px);
+    font-size: clamp(13px, 3.2vw, 17px);
     font-weight: 500;
     letter-spacing: 0.05em;
 
     @media (max-width: 480px) {
-      margin: 0 0 10px 2px;
+      margin: 0 0 8px 2px;
     }
   }
 
   .pixel-name {
     font-family: var(--font-pixel);
-    font-size: clamp(35px, 9.3vw, 98px);
+    font-size: clamp(26px, 8.5vw, 98px);
     color: var(--lightest-slate);
     text-shadow: 3px 3px 0px var(--dark-slate);
-    line-height: 0.95;
+    line-height: 0.96;
     margin: 0;
     white-space: nowrap;
   }
 
-  /* Calibrato per pareggiare la larghezza visiva del nome restando su una sola riga */
   .hero-subtitle {
     margin: 10px 0 0 0;
     color: var(--slate);
     font-family: 'Space Grotesk', var(--font-sans);
-    font-size: clamp(23.5px, 6.7vw, 75px);
+    font-size: clamp(19.5px, 6.25vw, 75px);
     line-height: 1.08;
     font-weight: 700;
     letter-spacing: -0.03em;
@@ -78,19 +82,29 @@ const StyledHeroSection = styled.section`
     background: linear-gradient(90deg, rgba(46, 204, 113, 0.12) 0%, rgba(46, 204, 113, 0.02) 100%);
     border-radius: 0 8px 8px 0;
     font-family: var(--font-mono);
-    font-size: clamp(10.5px, 2.35vw, 15px);
+    font-size: clamp(11px, 2.4vw, 15px);
     font-weight: 500;
     color: var(--lightest-slate);
     letter-spacing: 0.06em;
     max-width: 100%;
     white-space: nowrap;
-    overflow: hidden;
     backdrop-filter: blur(6px);
+
+    @media (max-width: 480px) {
+      display: flex;
+      align-items: flex-start;
+      width: 100%;
+      white-space: normal;
+      line-height: 1.4;
+      letter-spacing: 0.04em;
+      padding: 8px 10px;
+    }
 
     .prompt-symbol {
       color: var(--green);
       font-weight: 700;
       margin-right: 8px;
+      flex-shrink: 0;
       text-shadow: 0 0 8px var(--green-glow);
     }
 
@@ -100,7 +114,7 @@ const StyledHeroSection = styled.section`
 
     .cursor-block {
       display: inline-block;
-      margin-left: 4px;
+      margin-left: 3px;
       color: var(--green);
       animation: ${blink} 1s infinite;
     }
@@ -110,7 +124,7 @@ const StyledHeroSection = styled.section`
     margin-top: clamp(16px, 2.8vw, 24px);
     width: 100%;
     max-width: 650px;
-    background-color: rgba(22, 23, 22, 0.9);
+    background-color: rgba(22, 23, 22, 0.92);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(46, 204, 113, 0.32);
@@ -130,32 +144,29 @@ const StyledHeroSection = styled.section`
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 7px 14px;
+    gap: 8px;
+    padding: 8px 14px;
     background-color: rgba(32, 34, 32, 0.95);
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     user-select: none;
 
+    @media (max-width: 380px) {
+      padding: 7px 10px;
+    }
+
     .dots {
       display: flex;
       gap: 6px;
+      flex-shrink: 0;
       span {
         width: 9px;
         height: 9px;
         border-radius: 50%;
         display: inline-block;
       }
-      .close {
-        background-color: #ff5f56;
-        opacity: 0.85;
-      }
-      .minimize {
-        background-color: #ffbd2e;
-        opacity: 0.85;
-      }
-      .maximize {
-        background-color: #27c93f;
-        opacity: 0.85;
-      }
+      .close { background-color: #ff5f56; opacity: 0.85; }
+      .minimize { background-color: #ffbd2e; opacity: 0.85; }
+      .maximize { background-color: #27c93f; opacity: 0.85; }
     }
 
     .term-title {
@@ -163,6 +174,8 @@ const StyledHeroSection = styled.section`
       color: var(--slate);
       letter-spacing: 0.03em;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .term-badge {
@@ -173,74 +186,68 @@ const StyledHeroSection = styled.section`
       padding: 1px 7px;
       border-radius: 999px;
       white-space: nowrap;
+      flex-shrink: 0;
+
+      @media (max-width: 380px) {
+        display: none;
+      }
     }
   }
 
   .terminal-body {
     display: block;
-    padding: 10px 14px;
-    max-height: 200px;
+    padding: 12px 14px;
+    max-height: 220px;
     overflow-y: auto;
-    font-size: clamp(11.5px, 2.2vw, 13.5px);
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    font-size: clamp(12px, 2.2vw, 13.5px);
     line-height: 1.5;
     color: var(--light-slate);
-    cursor: text;
 
     @media (max-width: 480px) {
-      padding: 8px 12px;
-      max-height: 170px;
+      padding: 10px 12px;
+      max-height: 185px;
     }
 
-    &::-webkit-scrollbar {
-      width: 6px;
-    }
+    &::-webkit-scrollbar { width: 6px; }
     &::-webkit-scrollbar-thumb {
       background-color: var(--lightest-navy);
       border-radius: 4px;
     }
   }
 
-  /* Messaggio di stato compatto sempre su una singola riga */
   .term-welcome {
-    color: var(--dark-slate);
-    font-size: clamp(10.5px, 2.2vw, 12.5px);
-    margin-bottom: 6px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    color: var(--slate);
+    font-size: clamp(11px, 2.6vw, 12.5px);
+    margin-bottom: 8px;
+    line-height: 1.4;
 
-    span {
-      color: var(--green);
-    }
+    span { color: var(--green); }
   }
 
   .history-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
 
   .history-item {
     .cmd-echo {
       color: var(--lightest-slate);
-      .user-host {
-        color: var(--green);
-        margin-right: 6px;
-      }
+      word-break: break-word;
+      .user-host { color: var(--green); margin-right: 6px; }
     }
     .cmd-output {
       color: var(--slate);
       padding-left: 10px;
       border-left: 2px solid rgba(46, 204, 113, 0.35);
       margin-top: 3px;
-      font-size: clamp(11px, 2.1vw, 13px);
+      font-size: clamp(11.5px, 2.8vw, 13px);
+      word-break: break-word;
 
-      strong {
-        color: var(--green);
-        font-weight: 500;
-      }
-
+      strong { color: var(--green); font-weight: 500; }
       a.term-link {
         color: var(--green);
         text-decoration: underline;
@@ -255,8 +262,10 @@ const StyledHeroSection = styled.section`
     gap: 16px;
     padding: 4px 0;
 
-    @media (max-width: 480px) {
-      gap: 12px;
+    @media (max-width: 400px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
     }
 
     pre.ascii-art {
@@ -288,12 +297,7 @@ const StyledHeroSection = styled.section`
         display: flex;
         gap: 6px;
         margin-top: 4px;
-        span {
-          width: 9px;
-          height: 9px;
-          border-radius: 3px;
-          display: inline-block;
-        }
+        span { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
       }
     }
   }
@@ -301,13 +305,23 @@ const StyledHeroSection = styled.section`
   .input-line {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
+    min-height: 36px;
+    cursor: text;
 
     .user-host {
       color: var(--green);
       font-weight: 600;
       white-space: nowrap;
-      font-size: clamp(11.5px, 2.2vw, 13.5px);
+      flex-shrink: 0;
+      font-size: clamp(12px, 3vw, 13.5px);
+
+      .host-short { display: none; }
+
+      @media (max-width: 480px) {
+        .host-full { display: none; }
+        .host-short { display: inline; }
+      }
     }
 
     input {
@@ -318,48 +332,59 @@ const StyledHeroSection = styled.section`
       color: var(--lightest-slate);
       font-family: var(--font-mono);
       font-size: 13.5px;
+      line-height: 1.4;
       caret-color: var(--green);
-      padding: 0;
+      padding: 4px 0;
 
-      /* Anti-zoom iOS Safari (16px reali, scalati a 12.5px visivi per stare su 1 riga) */
+      /* 16px nativi su mobile senza transform: scale() per evitare zoom e disallineamento cursore iOS */
       @media (max-width: 768px) {
         font-size: 16px;
-        transform: scale(0.78);
-        transform-origin: left center;
-        width: 128%;
-        margin-right: -28%;
       }
 
       &::placeholder {
         color: var(--dark-slate);
-        opacity: 0.85;
+        opacity: 0.9;
       }
     }
   }
 
-  /* Barra pulsanti su una sola riga a scorrimento orizzontale su smartphone */
+  .terminal-quickbar-wrap {
+    position: relative;
+    background-color: rgba(255, 255, 255, 0.02);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+
+    &:after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 28px;
+      background: linear-gradient(90deg, transparent 0%, rgba(22, 23, 22, 0.95) 100%);
+      pointer-events: none;
+    }
+  }
+
   .terminal-QuickBar {
     display: flex;
     align-items: center;
     flex-wrap: nowrap;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
     gap: 6px;
-    padding: 6px 14px;
-    background-color: rgba(255, 255, 255, 0.02);
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 8px 28px 8px 14px;
     scrollbar-width: none;
 
-    &::-webkit-scrollbar {
-      display: none;
-    }
+    &::-webkit-scrollbar { display: none; }
 
     @media (max-width: 480px) {
-      padding: 6px 12px;
-      gap: 5px;
+      padding: 8px 28px 8px 12px;
+      gap: 6px;
     }
 
     .quick-label {
-      font-size: 10.5px;
+      font-size: 11px;
       color: var(--dark-slate);
       margin-right: 2px;
       white-space: nowrap;
@@ -369,22 +394,43 @@ const StyledHeroSection = styled.section`
 
     button.cmd-chip {
       flex-shrink: 0;
-      padding: 3px 8px;
-      border-radius: 6px;
+      scroll-snap-align: start;
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: 7px;
       background-color: rgba(46, 204, 113, 0.07);
-      border: 1px solid rgba(46, 204, 113, 0.22);
+      border: 1px solid rgba(46, 204, 113, 0.24);
       color: var(--light-slate);
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 11.5px;
       white-space: nowrap;
       transition: var(--transition);
 
-      &:hover,
-      &:focus-visible {
+      @media (max-width: 768px) {
+        min-height: 36px;
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      &:active {
         background-color: var(--green-tint);
         border-color: var(--green);
         color: var(--green);
-        transform: translateY(-1px);
+        transform: scale(0.96);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          background-color: var(--green-tint);
+          border-color: var(--green);
+          color: var(--green);
+          transform: translateY(-1px);
+        }
+      }
+
+      &:focus-visible {
+        border-color: var(--green);
+        color: var(--green);
       }
     }
   }
@@ -392,11 +438,13 @@ const StyledHeroSection = styled.section`
   .resume-cta {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
+    min-height: 48px;
     margin-top: clamp(20px, 3.8vw, 32px);
     padding: clamp(12px, 2.6vw, 17px) clamp(20px, 4.2vw, 30px);
     font-family: var(--font-mono);
-    font-size: clamp(12.5px, 2.4vw, 15px);
+    font-size: clamp(13px, 3.2vw, 15px);
     font-weight: 500;
     letter-spacing: 0.03em;
     color: var(--green);
@@ -408,6 +456,10 @@ const StyledHeroSection = styled.section`
     white-space: nowrap;
     transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
 
+    @media (max-width: 480px) {
+      width: 100%;
+    }
+
     .cta-arrow {
       display: inline-block;
       font-size: 1.15em;
@@ -415,18 +467,32 @@ const StyledHeroSection = styled.section`
       transition: transform 0.25s ease;
     }
 
-    &:hover,
+    &:active {
+      transform: scale(0.98);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--lightest-slate);
+        background: linear-gradient(
+          135deg,
+          rgba(46, 204, 113, 0.26) 0%,
+          rgba(30, 31, 30, 0.95) 100%
+        );
+        border-color: var(--green);
+        box-shadow: 0 12px 28px -6px var(--green-glow), 3px 3px 0 0 var(--green);
+        transform: translate(-3px, -3px);
+
+        .cta-arrow {
+          transform: translate(3px, -3px);
+          color: var(--green);
+        }
+      }
+    }
+
     &:focus-visible {
       color: var(--lightest-slate);
-      background: linear-gradient(135deg, rgba(46, 204, 113, 0.26) 0%, rgba(30, 31, 30, 0.95) 100%);
       border-color: var(--green);
-      box-shadow: 0 12px 28px -6px var(--green-glow), 3px 3px 0 0 var(--green);
-      transform: translate(-3px, -3px);
-
-      .cta-arrow {
-        transform: translate(3px, -3px);
-        color: var(--green);
-      }
     }
   }
 `;
@@ -461,6 +527,7 @@ const ASCII_HEX = `   /\\
 const Hero = () => {
   const prefersReducedMotion = usePrefersReducedMotion();
   const terminalBodyRef = useRef(null);
+  const inputRef = useRef(null);
 
   const [typedTagline, setTypedTagline] = useState(prefersReducedMotion ? TAGLINE_STRING : '');
   const [inputVal, setInputVal] = useState('');
@@ -530,8 +597,7 @@ const Hero = () => {
           <span>
             Commands: <strong>neofetch</strong>, <strong>whoami</strong>, <strong>skills</strong>,{' '}
             <strong>chess</strong>, <strong>projects</strong>, <strong>github</strong>,{' '}
-            <strong>contact</strong>, <strong>resume</strong>, <strong>clear</strong> (Tip: use{' '}
-            <strong>Tab</strong> &amp; <strong>↑/↓</strong>)
+            <strong>contact</strong>, <strong>resume</strong>, <strong>clear</strong>
           </span>
         );
         break;
@@ -704,7 +770,12 @@ const Hero = () => {
   const four = (
     <div className="engineering-tagline" aria-label={TAGLINE_STRING}>
       <span className="prompt-symbol">$</span>
-      <span className="typed-text">{typedTagline}<span className="cursor-block" aria-hidden="true">█</span></span>
+      <span className="typed-text">
+        {typedTagline}
+        <span className="cursor-block" aria-hidden="true">
+          █
+        </span>
+      </span>
     </div>
   );
 
@@ -713,7 +784,7 @@ const Hero = () => {
   const terminalWidget = (
     <div className="hero-terminal">
       <div className="terminal-header">
-        <div className="dots">
+        <div className="dots" aria-hidden="true">
           <span className="close" />
           <span className="minimize" />
           <span className="maximize" />
@@ -722,9 +793,9 @@ const Hero = () => {
         <span className="term-badge">interactive</span>
       </div>
 
-      <label htmlFor="terminal-cmd-input" className="terminal-body" ref={terminalBodyRef}>
+      <div className="terminal-body" ref={terminalBodyRef}>
         <div className="term-welcome">
-          <span>●</span> Shell ready — type <span>neofetch</span>, <span>help</span> or tap below:
+          <span>●</span> Type <span>neofetch</span>, <span>help</span> or tap a command below:
         </div>
 
         {history.length > 0 && (
@@ -732,7 +803,7 @@ const Hero = () => {
             {history.map((item, idx) => (
               <div className="history-item" key={idx}>
                 <div className="cmd-echo">
-                  <span className="user-host">guest@max:~$</span>
+                  <span className="user-host">max:~$</span>
                   <span>{item.cmd}</span>
                 </div>
                 <div className="cmd-output">{item.output}</div>
@@ -741,33 +812,45 @@ const Hero = () => {
           </div>
         )}
 
-        <div className="input-line">
-          <span className="user-host">guest@max:~$</span>
+        <div className="input-line" onClick={() => inputRef.current?.focus()}>
+          <span className="user-host">
+            <span className="host-full">guest@max:~$</span>
+            <span className="host-short" aria-hidden="true">
+              max:~$
+            </span>
+          </span>
           <input
+            ref={inputRef}
             id="terminal-cmd-input"
             type="text"
             value={inputVal}
             onChange={e => setInputVal(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="type a command..."
+            placeholder="help, neofetch..."
             aria-label="Terminal command input"
             autoComplete="off"
-            spellCheck="false"
+            autoCorrect="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            enterKeyHint="send"
+            inputMode="text"
           />
         </div>
-      </label>
+      </div>
 
-      <div className="terminal-QuickBar">
-        <span className="quick-label">Run:</span>
-        {QUICK_COMMANDS.map(cmd => (
-          <button
-            key={cmd}
-            type="button"
-            className="cmd-chip"
-            onClick={() => executeCommand(cmd)}>
-            {cmd}
-          </button>
-        ))}
+      <div className="terminal-quickbar-wrap">
+        <div className="terminal-QuickBar">
+          <span className="quick-label">Run:</span>
+          {QUICK_COMMANDS.map(cmd => (
+            <button
+              key={cmd}
+              type="button"
+              className="cmd-chip"
+              onClick={() => executeCommand(cmd)}>
+              {cmd}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -811,7 +894,7 @@ const Hero = () => {
         {prefersReducedMotion ? (
           <>
             {terminalWidget}
-            <div>{resumeButton}</div>
+            <div style={{ width: '100%' }}>{resumeButton}</div>
           </>
         ) : (
           <>
@@ -828,6 +911,7 @@ const Hero = () => {
             </motion.div>
 
             <motion.div
+              style={{ width: '100%' }}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
