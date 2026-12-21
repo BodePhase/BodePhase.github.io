@@ -11,3 +11,5 @@ yarn-error.log
 
 # Repomix output
 repomix-output.xml
+repomix.config.json 
+.repomixignore
