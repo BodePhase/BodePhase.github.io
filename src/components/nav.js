@@ -28,6 +28,9 @@ const StyledHeader = styled.header`
   }
   @media (max-width: 768px) {
     height: calc(var(--nav-scroll-height) + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 20px 0;
+  }
+  @media (max-width: 380px) {
     padding: env(safe-area-inset-top) 16px 0;
   }
 

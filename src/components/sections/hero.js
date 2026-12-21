@@ -20,7 +20,7 @@ const StyledHeroSection = styled.section`
   width: 100%;
 
   @media (max-width: 768px) {
-    padding: calc(var(--nav-scroll-height) + env(safe-area-inset-top) + 18px) 0 36px;
+    padding: calc(var(--nav-scroll-height) + env(safe-area-inset-top) + 6px) 0 112px;
   }
 
   .hero-content {
@@ -37,13 +37,14 @@ const StyledHeroSection = styled.section`
     padding: 8px 0 6px 0;
     width: 100%;
     max-width: 100%;
+    container-type: inline-size;
   }
 
   h1 {
     margin: 0 0 12px 2px;
     color: var(--green);
     font-family: var(--font-mono);
-    font-size: clamp(13px, 3.2vw, 17px);
+    font-size: clamp(14px, 3.9vw, 17px);
     font-weight: 500;
     letter-spacing: 0.05em;
 
@@ -54,19 +55,21 @@ const StyledHeroSection = styled.section`
 
   .pixel-name {
     font-family: var(--font-pixel);
-    font-size: clamp(26px, 8.5vw, 98px);
+    font-size: clamp(32px, 10.6vw, 98px);
+    font-size: clamp(32px, 11.8cqw, 98px);
     color: var(--lightest-slate);
     text-shadow: 3px 3px 0px var(--dark-slate);
-    line-height: 0.96;
+    line-height: 0.95;
     margin: 0;
     white-space: nowrap;
   }
 
   .hero-subtitle {
-    margin: 10px 0 0 0;
+    margin: 8px 0 0 0;
     color: var(--slate);
     font-family: 'Space Grotesk', var(--font-sans);
-    font-size: clamp(19.5px, 6.25vw, 75px);
+    font-size: clamp(22px, 7.25vw, 75px);
+    font-size: clamp(22px, 8.1cqw, 75px);
     line-height: 1.08;
     font-weight: 700;
     letter-spacing: -0.03em;
@@ -82,7 +85,7 @@ const StyledHeroSection = styled.section`
     background: linear-gradient(90deg, rgba(46, 204, 113, 0.12) 0%, rgba(46, 204, 113, 0.02) 100%);
     border-radius: 0 8px 8px 0;
     font-family: var(--font-mono);
-    font-size: clamp(11px, 2.4vw, 15px);
+    font-size: clamp(10.5px, 2.7vw, 15px);
     font-weight: 500;
     color: var(--lightest-slate);
     letter-spacing: 0.06em;
@@ -96,8 +99,8 @@ const StyledHeroSection = styled.section`
       width: 100%;
       white-space: normal;
       line-height: 1.4;
-      letter-spacing: 0.04em;
-      padding: 8px 10px;
+      letter-spacing: 0.03em;
+      padding: 7px 10px;
     }
 
     .prompt-symbol {
@@ -121,7 +124,7 @@ const StyledHeroSection = styled.section`
   }
 
   .hero-terminal {
-    margin-top: clamp(16px, 2.8vw, 24px);
+    margin-top: clamp(18px, 4vw, 26px);
     width: 100%;
     max-width: 650px;
     background-color: rgba(22, 23, 22, 0.92);
@@ -206,8 +209,8 @@ const StyledHeroSection = styled.section`
     color: var(--light-slate);
 
     @media (max-width: 480px) {
-      padding: 10px 12px;
-      max-height: 185px;
+      padding: 9px 12px 7px;
+      max-height: 180px;
     }
 
     &::-webkit-scrollbar { width: 6px; }
@@ -219,8 +222,8 @@ const StyledHeroSection = styled.section`
 
   .term-welcome {
     color: var(--slate);
-    font-size: clamp(11px, 2.6vw, 12.5px);
-    margin-bottom: 8px;
+    font-size: clamp(12px, 3.1vw, 13px);
+    margin-bottom: 10px;
     line-height: 1.4;
 
     span { color: var(--green); }
@@ -306,7 +309,7 @@ const StyledHeroSection = styled.section`
     display: flex;
     align-items: center;
     gap: 8px;
-    min-height: 36px;
+    min-height: 34px;
     cursor: text;
 
     .user-host {
@@ -314,7 +317,11 @@ const StyledHeroSection = styled.section`
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
-      font-size: clamp(12px, 3vw, 13.5px);
+      font-size: 13.5px;
+
+      @media (max-width: 768px) {
+        font-size: 15px;
+      }
 
       .host-short { display: none; }
 
@@ -379,8 +386,8 @@ const StyledHeroSection = styled.section`
     &::-webkit-scrollbar { display: none; }
 
     @media (max-width: 480px) {
-      padding: 8px 28px 8px 12px;
-      gap: 6px;
+      padding: 7px 26px 7px 12px;
+      gap: 5px;
     }
 
     .quick-label {
@@ -390,6 +397,10 @@ const StyledHeroSection = styled.section`
       white-space: nowrap;
       user-select: none;
       flex-shrink: 0;
+
+      @media (max-width: 480px) {
+        display: none;
+      }
     }
 
     button.cmd-chip {
@@ -407,9 +418,10 @@ const StyledHeroSection = styled.section`
       transition: var(--transition);
 
       @media (max-width: 768px) {
-        min-height: 36px;
-        padding: 6px 12px;
-        font-size: 12px;
+        min-height: 28px;
+        padding: 3px 9px;
+        font-size: 11px;
+        border-radius: 6px;
       }
 
       &:active {
@@ -441,11 +453,11 @@ const StyledHeroSection = styled.section`
     justify-content: center;
     gap: 10px;
     min-height: 48px;
-    margin-top: clamp(20px, 3.8vw, 32px);
-    padding: clamp(12px, 2.6vw, 17px) clamp(20px, 4.2vw, 30px);
+    margin-top: clamp(18px, 4vw, 30px);
+    padding: clamp(13px, 3vw, 17px) clamp(20px, 4.2vw, 30px);
     font-family: var(--font-mono);
-    font-size: clamp(13px, 3.2vw, 15px);
-    font-weight: 500;
+    font-size: clamp(14.5px, 3.6vw, 15.5px);
+    font-weight: 600;
     letter-spacing: 0.03em;
     color: var(--green);
     background: linear-gradient(135deg, rgba(46, 204, 113, 0.14) 0%, rgba(30, 31, 30, 0.9) 100%);
@@ -456,8 +468,16 @@ const StyledHeroSection = styled.section`
     white-space: nowrap;
     transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
 
-    @media (max-width: 480px) {
-      width: 100%;
+    @media (max-width: 768px) {
+      display: flex;
+      width: fit-content;
+      max-width: 100%;
+      min-height: 44px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 11px 22px;
+      font-size: 13px;
+      gap: 8px;
     }
 
     .cta-arrow {
@@ -794,7 +814,7 @@ const Hero = () => {
 
       <div className="terminal-body" ref={terminalBodyRef}>
         <div className="term-welcome">
-          <span>●</span> Type <span>neofetch</span>, <span>help</span> or tap a command below:
+          <span>●</span> Type <span>neofetch</span>, <span>help</span> or tap below:
         </div>
 
         {history.length > 0 && (
