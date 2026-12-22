@@ -17,15 +17,13 @@ const StyledProjectsGrid = styled.ul`
 
 const StyledProject = styled(motion.li)`
   position: relative;
-  display: grid;
-  grid-gap: 10px;
-  grid-template-columns: repeat(12, 1fr);
+  display: flex;
   align-items: center;
+  justify-content: center;
+  width: 100%;
 
   @media (max-width: 768px) {
-    display: flex;
     flex-direction: column;
-    grid-gap: 0;
     background-color: rgba(36, 38, 36, 0.98);
     border: 1px solid var(--glass-border);
     border-radius: 12px;
@@ -37,32 +35,54 @@ const StyledProject = styled(motion.li)`
     margin-bottom: 100px;
 
     @media (max-width: 768px) {
-      margin-bottom: 50px;
+      margin-bottom: 48px;
     }
 
     @media (max-width: 480px) {
-      margin-bottom: 40px;
+      margin-bottom: 38px;
     }
   }
 
+  /* Progetti dispari (Torchfish, Exam Schedule): immagine a sinistra, testo a destra */
   &:nth-of-type(odd) {
+    flex-direction: row-reverse;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+    }
+
     .project-content {
-      grid-column: 7 / -1;
       text-align: right;
+      padding-left: 28px;
 
       @media (max-width: 1080px) {
-        grid-column: 5 / -1;
+        padding-left: 20px;
       }
+
       @media (max-width: 768px) {
         order: 2;
         width: 100%;
-        padding: 24px 22px 20px;
+        padding: 22px 20px 18px;
         text-align: left;
       }
+
       @media (max-width: 480px) {
-        padding: 20px 18px 16px;
+        padding: 18px 16px 14px;
       }
     }
+
+    .project-description {
+      margin-left: -72px;
+
+      @media (max-width: 1080px) {
+        margin-left: -52px;
+      }
+
+      @media (max-width: 768px) {
+        margin-left: 0;
+      }
+    }
+
     .project-tech-list {
       justify-content: flex-end;
       margin-left: auto;
@@ -72,68 +92,93 @@ const StyledProject = styled(motion.li)`
         margin-left: 0;
       }
     }
+
     .project-links {
       justify-content: flex-end;
       margin-left: 0;
-      margin-right: -10px;
+      margin-right: -12px;
 
       @media (max-width: 768px) {
         justify-content: flex-start;
-        margin-left: -10px;
+        margin-left: -12px;
         margin-right: 0;
       }
     }
-    .project-image {
-      grid-column: 1 / 8;
+  }
+
+  /* Progetti pari (whodontfollowyou): testo a sinistra, immagine a destra */
+  &:nth-of-type(even) {
+    flex-direction: row;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+    }
+
+    .project-content {
+      text-align: left;
+      padding-right: 28px;
+
+      @media (max-width: 1080px) {
+        padding-right: 20px;
+      }
 
       @media (max-width: 768px) {
-        order: 1;
+        order: 2;
         width: 100%;
+        padding: 22px 20px 18px;
+      }
+
+      @media (max-width: 480px) {
+        padding: 18px 16px 14px;
+      }
+    }
+
+    .project-description {
+      margin-right: -72px;
+
+      @media (max-width: 1080px) {
+        margin-right: -52px;
+      }
+
+      @media (max-width: 768px) {
+        margin-right: 0;
       }
     }
   }
 
   .project-content {
     position: relative;
-    grid-column: 1 / 7;
-    grid-row: 1 / -1;
+    z-index: 2;
+    flex: 0 1 440px;
+    min-width: 0;
 
     @media (max-width: 1080px) {
-      grid-column: 1 / 9;
+      flex: 0 1 44%;
     }
 
     @media (max-width: 768px) {
-      order: 2;
+      flex: none;
       width: 100%;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 24px 22px 20px;
       z-index: 5;
-    }
-
-    @media (max-width: 480px) {
-      padding: 20px 18px 16px;
     }
   }
 
   .project-overline {
-    margin: 10px 0;
+    margin: 0 0 8px;
     color: var(--green);
     font-family: var(--font-mono);
     font-size: var(--fz-xs);
     font-weight: 500;
     letter-spacing: 0.04em;
-
-    @media (max-width: 768px) {
-      margin: 0 0 6px;
-    }
   }
 
   .project-title {
     color: var(--lightest-slate);
     font-size: clamp(22px, 5vw, 28px);
-    margin: 0 0 20px;
+    margin: 0 0 18px;
 
     @media (max-width: 768px) {
       color: var(--white);
@@ -144,23 +189,22 @@ const StyledProject = styled(motion.li)`
   .project-description {
     ${({ theme }) => theme.mixins.boxShadow};
     position: relative;
-    z-index: 2;
-    padding: 25px;
-    border-radius: var(--border-radius);
+    z-index: 3;
+    padding: 24px 26px;
+    border-radius: 10px;
     background-color: var(--light-navy);
     color: var(--light-slate);
-    font-size: var(--fz-lg);
+    font-size: var(--fz-md);
+    line-height: 1.6;
 
     @media (max-width: 768px) {
       padding: 0;
-      margin-bottom: 18px;
-      background-color: transparent;
-      box-shadow: none;
-      font-size: var(--fz-md);
-
-      &:hover {
-        box-shadow: none;
-      }
+      margin-bottom: 16px;
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      font-size: 15px;
     }
 
     a {
@@ -182,11 +226,7 @@ const StyledProject = styled(motion.li)`
     margin: 18px 0 10px;
     padding: 0;
     list-style: none;
-    max-width: 80%;
-
-    @media (max-width: 1080px) {
-      max-width: 68%;
-    }
+    max-width: 100%;
 
     li {
       margin: 0;
@@ -199,20 +239,19 @@ const StyledProject = styled(motion.li)`
       font-size: var(--fz-xxs);
       font-weight: 500;
       white-space: nowrap;
+      user-select: none;
+      cursor: default;
       backdrop-filter: blur(8px);
       transition: var(--transition);
 
       @media (hover: hover) and (pointer: fine) {
         &:hover {
-          background-color: var(--green-tint);
-          border-color: rgba(46, 204, 113, 0.5);
-          transform: translateY(-1px);
+          border-color: rgba(46, 204, 113, 0.48);
         }
       }
     }
 
     @media (max-width: 768px) {
-      max-width: 100%;
       margin: 0 0 10px;
     }
   }
@@ -222,7 +261,7 @@ const StyledProject = styled(motion.li)`
     align-items: center;
     position: relative;
     margin-top: 8px;
-    margin-left: -10px;
+    margin-left: -12px;
     color: var(--lightest-slate);
 
     @media (max-width: 768px) {
@@ -254,12 +293,10 @@ const StyledProject = styled(motion.li)`
         background-color: rgba(46, 204, 113, 0.08);
       }
 
-      &.external {
-        svg {
-          width: 22px;
-          height: 22px;
-          margin-top: -4px;
-        }
+      &.external svg {
+        width: 22px;
+        height: 22px;
+        margin-top: -2px;
       }
 
       svg {
@@ -275,93 +312,94 @@ const StyledProject = styled(motion.li)`
   }
 
   .project-image {
-    ${({ theme }) => theme.mixins.boxShadow};
-    grid-column: 6 / -1;
-    grid-row: 1 / -1;
     position: relative;
     z-index: 1;
+    flex: 1 1 56%;
+    max-width: 580px;
+    width: 100%;
+
+    /* Le schermate verticali restano proporzionate senza allungarsi troppo */
+    &.is-portrait {
+      flex: 0 1 var(--portrait-w, 405px);
+      max-width: var(--portrait-w, 405px);
+    }
 
     @media (max-width: 768px) {
       order: 1;
+      flex: none;
+      max-width: 100%;
       width: 100%;
-      height: auto;
-      opacity: 1;
-      box-shadow: none;
+      background-color: var(--dark-navy);
       border-bottom: 1px solid var(--glass-border);
+
+      &.is-portrait {
+        flex: none;
+        max-width: 100%;
+        padding: 14px 16px;
+        display: flex;
+        justify-content: center;
+
+        a {
+          width: min(100%, 295px);
+          border-radius: 10px;
+          overflow: hidden;
+        }
+      }
     }
 
     a {
+      display: block;
       width: 100%;
-      height: 100%;
-      background-color: var(--green);
-      border-radius: var(--border-radius);
-      vertical-align: middle;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: transparent;
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.85);
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
 
       @media (max-width: 768px) {
-        background-color: var(--dark-navy);
         border-radius: 0;
+        box-shadow: none;
       }
 
-      &:hover,
-      &:focus {
-        outline: 0;
-
-        @media (min-width: 769px) {
-          &:before {
-            background-color: var(--navy);
-            mix-blend-mode: screen;
-          }
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          outline: 0;
+          box-shadow: 0 22px 42px -14px rgba(46, 204, 113, 0.22);
 
           .img {
-            filter: grayscale(100%) contrast(1) brightness(90%);
-            mix-blend-mode: multiply;
-            transition: none;
+            filter: brightness(1);
+            border-color: rgba(46, 204, 113, 0.45);
+            transform: scale(1.015);
           }
         }
       }
 
-      &:before {
-        content: '';
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 3;
-        transition: var(--transition);
-        background-color: transparent;
-        mix-blend-mode: normal;
-
-        @media (max-width: 768px) {
-          display: none;
-        }
+      &:focus-visible {
+        outline: 2px dashed var(--green);
+        outline-offset: 3px;
       }
     }
 
     .img {
-      border-radius: var(--border-radius);
-      mix-blend-mode: normal;
-      filter: none;
-      width: 100%;
-      height: 100%;
       display: block;
-      transition: var(--transition);
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      filter: brightness(0.95);
+      transition: transform 0.3s ease, filter 0.25s ease, border-color 0.25s ease;
 
       @media (max-width: 768px) {
         border-radius: 0;
-        width: 100%;
-        aspect-ratio: 16 / 10;
-        max-height: 240px;
-        overflow: hidden;
+        border: none;
         filter: none;
-        mix-blend-mode: normal;
+      }
+    }
 
-        img {
-          object-fit: cover !important;
-          height: 100%;
-        }
+    &.is-portrait .img {
+      @media (max-width: 768px) {
+        border-radius: 10px;
+        border: 1px solid var(--glass-border);
       }
     }
   }
@@ -380,7 +418,7 @@ const Featured = () => {
               title
               cover {
                 childImageSharp {
-                  gatsbyImageData(width: 700, placeholder: BLURRED, formats: [AUTO, WEBP])
+                  gatsbyImageData(width: 960, quality: 90, placeholder: BLURRED, formats: [AUTO, WEBP])
                 }
               }
               tech
@@ -415,6 +453,9 @@ const Featured = () => {
             const { frontmatter, html } = node;
             const { external, title, tech, github, cover, cta } = frontmatter;
             const image = getImage(cover);
+            const isPortrait = image ? image.height > image.width : false;
+            const portraitWidth =
+              isPortrait && image ? `${Math.round(510 * (image.width / image.height))}px` : undefined;
 
             return (
               <StyledProject
@@ -464,9 +505,11 @@ const Featured = () => {
                   </div>
                 </div>
 
-                <div className="project-image">
+                <div
+                  className={`project-image ${isPortrait ? 'is-portrait' : ''}`}
+                  style={portraitWidth ? { '--portrait-w': portraitWidth } : undefined}>
                   <a href={external ? external : github ? github : '#'}>
-                    <GatsbyImage image={image} alt={title} className="img" />
+                    <GatsbyImage image={image} alt={title} className="img" objectFit="contain" />
                   </a>
                 </div>
               </StyledProject>

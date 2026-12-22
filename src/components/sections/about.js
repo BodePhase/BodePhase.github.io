@@ -70,6 +70,8 @@ const StyledText = styled.div`
       font-family: var(--font-mono);
       font-size: var(--fz-xs);
       color: var(--lightest-slate);
+      cursor: default;
+      user-select: none;
       transition: var(--transition);
 
       &:before {
@@ -100,7 +102,8 @@ const StyledPic = styled.div`
   @media (max-width: 680px) {
     order: -1;
     max-width: clamp(150px, 38vw, 195px);
-    margin: 4px auto 8px;
+    margin: 4px auto 12px;
+    transform: translateX(-4px);
   }
 
   .wrapper {
@@ -109,26 +112,16 @@ const StyledPic = styled.div`
     position: relative;
     width: 100%;
     border-radius: 12px;
-    background-color: var(--green);
+    background-color: var(--dark-navy);
 
     @media (hover: hover) and (pointer: fine) {
       &:hover {
         outline: 0;
         transform: translate(-3px, -3px);
+        box-shadow: 0 18px 36px -14px rgba(46, 204, 113, 0.22);
 
         &:after {
           transform: translate(6px, 6px);
-        }
-
-        .img {
-          filter: grayscale(100%) contrast(1);
-          mix-blend-mode: multiply;
-          transition: none;
-        }
-
-        &:before {
-          background-color: var(--navy);
-          mix-blend-mode: screen;
         }
       }
     }

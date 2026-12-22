@@ -21,10 +21,12 @@ const pulse = keyframes`
 
 const StyledContactSection = styled(motion.section)`
   max-width: 680px;
-  margin: 0 auto 100px;
+  margin: 0 auto 20px;
+  padding-bottom: 50px;
 
   @media (max-width: 768px) {
-    margin: 0 auto 60px;
+    margin: 0 auto 20px;
+    padding-bottom: 24px;
   }
 
   .contact-card {
@@ -107,6 +109,7 @@ const StyledContactSection = styled(motion.section)`
     color: var(--light-slate);
     font-size: clamp(15px, 3.8vw, 17px);
     line-height: 1.65;
+    text-wrap: balance;
   }
 
   .actions-wrapper {

@@ -48,8 +48,10 @@ const StyledTabList = styled.div`
     scroll-snap-type: x proximity;
     width: 100%;
     max-width: 100%;
-    padding: 6px;
+    padding: 6px 26px 6px 6px;
     margin: 0;
+    mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
     scrollbar-width: none;
     &::-webkit-scrollbar {
       display: none;
@@ -88,6 +90,7 @@ const StyledTabButton = styled.button`
   @media (hover: hover) and (pointer: fine) {
     &:hover {
       color: var(--green);
+      background-color: rgba(255, 255, 255, 0.04);
     }
   }
   &:focus-visible {
@@ -131,8 +134,15 @@ const StyledTabPanel = styled(motion.div)`
 
   ul {
     ${({ theme }) => theme.mixins.fancyList};
+    @media (max-width: 600px) {
+      font-size: 15px;
+      line-height: 1.6;
+    }
     li {
       word-break: break-word;
+      @media (max-width: 600px) {
+        padding-left: 20px;
+      }
     }
   }
 

@@ -20,7 +20,7 @@ const StyledHeroSection = styled.section`
   width: 100%;
 
   @media (max-width: 768px) {
-    padding: calc(var(--nav-scroll-height) + env(safe-area-inset-top) + 6px) 0 112px;
+    padding: calc(var(--nav-scroll-height) + env(safe-area-inset-top) + 18px) 0 64px;
   }
 
   .hero-content {
@@ -34,29 +34,29 @@ const StyledHeroSection = styled.section`
   }
 
   .hero-title-box {
-    padding: 8px 0 6px 0;
+    padding: 0;
     width: 100%;
     max-width: 100%;
     container-type: inline-size;
   }
 
   h1 {
-    margin: 0 0 12px 2px;
+    margin: 0 0 14px 2px;
     color: var(--green);
     font-family: var(--font-mono);
-    font-size: clamp(14px, 3.9vw, 17px);
+    font-size: clamp(14.5px, 4.65cqw, 17.5px);
     font-weight: 500;
     letter-spacing: 0.05em;
 
     @media (max-width: 480px) {
-      margin: 0 0 8px 2px;
+      margin: 0 0 12px 2px;
     }
   }
 
   .pixel-name {
     font-family: var(--font-pixel);
-    font-size: clamp(32px, 10.6vw, 98px);
-    font-size: clamp(32px, 11.8cqw, 98px);
+    font-size: clamp(32px, 11.1vw, 98px);
+    font-size: clamp(32px, 12.4cqw, 98px);
     color: var(--lightest-slate);
     text-shadow: 3px 3px 0px var(--dark-slate);
     line-height: 0.95;
@@ -65,11 +65,11 @@ const StyledHeroSection = styled.section`
   }
 
   .hero-subtitle {
-    margin: 8px 0 0 0;
+    margin: 12px 0 0 0;
     color: var(--slate);
     font-family: 'Space Grotesk', var(--font-sans);
-    font-size: clamp(22px, 7.25vw, 75px);
-    font-size: clamp(22px, 8.1cqw, 75px);
+    font-size: clamp(22px, 7.65vw, 75px);
+    font-size: clamp(22px, 8.55cqw, 75px);
     line-height: 1.08;
     font-weight: 700;
     letter-spacing: -0.03em;
@@ -79,13 +79,13 @@ const StyledHeroSection = styled.section`
   .engineering-tagline {
     display: inline-flex;
     align-items: center;
-    margin-top: clamp(14px, 2.8vw, 22px);
+    margin-top: clamp(20px, 5vw, 26px);
     padding: 7px 12px;
     border-left: 3px solid var(--green);
     background: linear-gradient(90deg, rgba(46, 204, 113, 0.12) 0%, rgba(46, 204, 113, 0.02) 100%);
     border-radius: 0 8px 8px 0;
     font-family: var(--font-mono);
-    font-size: clamp(10.5px, 2.7vw, 15px);
+    font-size: clamp(9.8px, 3.2cqw, 15px);
     font-weight: 500;
     color: var(--lightest-slate);
     letter-spacing: 0.06em;
@@ -95,12 +95,17 @@ const StyledHeroSection = styled.section`
 
     @media (max-width: 480px) {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       width: 100%;
-      white-space: normal;
-      line-height: 1.4;
+      white-space: nowrap;
+      line-height: 1.3;
       letter-spacing: 0.03em;
       padding: 7px 10px;
+    }
+
+    @media (max-width: 340px) {
+      white-space: normal;
+      align-items: flex-start;
     }
 
     .prompt-symbol {
@@ -124,7 +129,7 @@ const StyledHeroSection = styled.section`
   }
 
   .hero-terminal {
-    margin-top: clamp(18px, 4vw, 26px);
+    margin-top: clamp(28px, 6.8vw, 34px);
     width: 100%;
     max-width: 650px;
     background-color: rgba(22, 23, 22, 0.92);
@@ -198,6 +203,11 @@ const StyledHeroSection = styled.section`
   }
 
   .terminal-body {
+    .host-short { display: none; }
+    @media (max-width: 480px) {
+      .host-full { display: none; }
+      .host-short { display: inline; }
+    }
     display: block;
     padding: 12px 14px;
     max-height: 220px;
@@ -357,18 +367,27 @@ const StyledHeroSection = styled.section`
 
   .terminal-quickbar-wrap {
     position: relative;
+    padding: 0 14px;
     background-color: rgba(255, 255, 255, 0.02);
     border-top: 1px solid rgba(255, 255, 255, 0.05);
 
+    @media (max-width: 480px) {
+      padding: 0 12px;
+    }
+
     &:after {
-      content: '';
+      content: "";
       position: absolute;
       top: 0;
-      right: 0;
+      right: 12px;
       bottom: 0;
-      width: 28px;
-      background: linear-gradient(90deg, transparent 0%, rgba(22, 23, 22, 0.95) 100%);
+      width: 24px;
+      background: linear-gradient(90deg, transparent 0%, rgba(22, 23, 22, 0.96) 100%);
       pointer-events: none;
+
+      @media (min-width: 601px) {
+        display: none;
+      }
     }
   }
 
@@ -378,21 +397,20 @@ const StyledHeroSection = styled.section`
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x proximity;
     gap: 6px;
-    padding: 8px 28px 8px 14px;
+    padding: 8px 22px 8px 0;
     scrollbar-width: none;
 
     &::-webkit-scrollbar { display: none; }
 
     @media (max-width: 480px) {
-      padding: 7px 26px 7px 12px;
+      padding: 7px 22px 7px 0;
       gap: 5px;
     }
 
     .quick-label {
       font-size: 11px;
-      color: var(--dark-slate);
+      color: var(--slate);
       margin-right: 2px;
       white-space: nowrap;
       user-select: none;
@@ -405,7 +423,6 @@ const StyledHeroSection = styled.section`
 
     button.cmd-chip {
       flex-shrink: 0;
-      scroll-snap-align: start;
       min-height: 30px;
       padding: 4px 10px;
       border-radius: 7px;
@@ -453,7 +470,7 @@ const StyledHeroSection = styled.section`
     justify-content: center;
     gap: 10px;
     min-height: 48px;
-    margin-top: clamp(18px, 4vw, 30px);
+    margin-top: clamp(28px, 6.8vw, 34px);
     padding: clamp(13px, 3vw, 17px) clamp(20px, 4.2vw, 30px);
     font-family: var(--font-mono);
     font-size: clamp(14.5px, 3.6vw, 15.5px);
@@ -822,7 +839,10 @@ const Hero = () => {
             {history.map((item, idx) => (
               <div className="history-item" key={idx}>
                 <div className="cmd-echo">
-                  <span className="user-host">max:~$</span>
+                  <span className="user-host">
+                    <span className="host-full">guest@max:~$</span>
+                    <span className="host-short" aria-hidden="true">max:~$</span>
+                  </span>
                   <span>{item.cmd}</span>
                 </div>
                 <div className="cmd-output">{item.output}</div>
